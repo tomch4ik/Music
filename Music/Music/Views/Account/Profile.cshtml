@@ -1,0 +1,11 @@
+﻿@model Music.Models.User
+@{
+    ViewBag.Title = "Профиль";
+}
+<h2>Профиль</h2>
+<div>
+    <p><strong>Логин:</strong> @Model.Username</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Активирован:</strong> @Model.IsActive</p>
+    <p><strong>Роль:</strong> @Model.Role</p>
+</div>

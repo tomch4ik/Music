@@ -1,0 +1,23 @@
+﻿@model IEnumerable<Music.Models.Song>
+@{
+    ViewBag.Title = "Песни (админ)";
+}
+<h2>Песни</h2>
+
+<table class="table">
+    <thead><tr><th>Название</th><th>Жанр</th><th>Загрузил</th><th>Дата</th><th>Действие</th></tr></thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Title</td>
+                <td>@s.Genre?.Name</td>
+                <td>@s.User?.Username</td>
+                <td>@s.UploadDate.ToString("g")</td>
+                <td>
+                    <a asp-action="DeleteSong" asp-route-id="@s.Id" class="btn btn-sm btn-danger">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

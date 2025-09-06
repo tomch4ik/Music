@@ -1,0 +1,21 @@
+﻿@model IEnumerable<Music.Models.RegistrationRequest>
+@{
+    ViewBag.Title = "Заявки на регистрацию";
+}
+<h2>Заявки</h2>
+
+<table class="table">
+    <thead><tr><th>Логин</th><th>Email</th><th>Действие</th></tr></thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Username</td>
+                <td>@r.Email</td>
+                <td>
+                    <a asp-action="Approve" asp-route-id="@r.Id" class="btn btn-sm btn-success">Одобрить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

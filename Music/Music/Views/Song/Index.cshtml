@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Music.Models.Song>
+
+@{
+    ViewBag.Title = "Список песен";
+}
+
+<h2>Список песен</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Жанр</th>
+            <th>Загрузил</th>
+            <th>Дата загрузки</th>
+            <th>Файл</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var song in Model)
+        {
+            <tr>
+                <td>@song.Title</td>
+                <td>@song.Genre?.Name</td>
+                <td>@song.User?.Username</td>
+                <td>@song.UploadDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    <a asp-action="Download" asp-route-id="@song.Id">
+                        Скачать
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="AddSong">Добавить песню</a>
